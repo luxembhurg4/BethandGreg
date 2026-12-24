@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Beth &amp; Greg — Save Our Date</title>
+  <meta name="description" content="Beth & Greg's wedding on May 14, 2027 at 2:00 PM. Kindly RSVP on or before February 01, 2027." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main>
+    <!-- Page 1: Save Our Date -->
+    <section id="save-the-date" class="slide slide-hero" aria-labelledby="hero-title">
+      <img class="palm-art" src="palm-frame.svg" alt="" aria-hidden="true" />
+
+      <div class="slide-content hero-content">
+        <p class="save-date-line"><span class="stacked-label">Save</span> <span class="script-kicker">Our</span> <span class="stacked-label">Date</span></p>
+        <h1 id="hero-title" class="script-name">Beth <span>&amp;</span> Greg</h1>
+
+        <div class="rule" aria-hidden="true"></div>
+
+        <p class="date-line">May 14, 2027</p>
+        <p class="date-line">Bohol, Philippines</p>
+      </div>
+    </section>
+
+    <!-- Page 2: A Special Note (from the Canva save-the-date, spelling corrected) -->
+    <section id="special-note" class="slide slide-note" aria-labelledby="note-title">
+      <div class="slide-content note-content">
+        <h2 id="note-title" class="note-heading">A Special Note</h2>
+        <div class="rule rule-short" aria-hidden="true"></div>
+
+        <div class="note-letter">
+          <p>We feel incredibly blessed to have so many wonderful people in our lives. As much as we wish to celebrate with everyone, we have chosen to keep our wedding <em>intimate</em>. With a limited number of guest and seats.</p>
+          <p>We kindly ask that only the guest whose names appear on this invitation attend. Unfortunately, we are unable to accommodate additional guests. <strong>We kindly ask that you let us know if you will be able to attend by confirming to us on or before February 01, 2027.</strong></p>
+          <p>Thank you for understanding and respecting our wishes. We look forward to sharing this beautiful moment with you.</p>
+          <p class="note-signoff">With Love,<br />Beth &amp; Greg</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Page 3 (bottommost): RSVP / Google Form embed -->
+    <section id="rsvp" class="slide slide-rsvp" aria-labelledby="rsvp-title">
+      <div class="slide-content rsvp-content">
+        <p class="script-kicker">Kindly Reply</p>
+        <h2 id="rsvp-title" class="section-label">RSVP</h2>
+        <div class="rule rule-short" aria-hidden="true"></div>
+        <p class="deadline-line">On or before February 01, 2027</p>
+
+        <div id="google-form-container" class="google-form-container" hidden>
+          <iframe id="google-form-frame" title="Beth & Greg Wedding RSVP Form" loading="lazy"></iframe>
+          <a id="google-form-link" class="outline-link" href="#" target="_blank" rel="noopener">Open the form in a new tab &rarr;</a>
+        </div>
+
+        <div id="rsvp-form-wrap">
+          <form id="rsvp-form" novalidate>
+            <div class="field">
+              <label for="full-name">Full name <span class="req" aria-hidden="true">*</span></label>
+              <input id="full-name" name="fullName" type="text" autocomplete="name" placeholder="Your name" required aria-describedby="full-name-error" />
+              <p class="field-error" id="full-name-error" role="alert"></p>
+            </div>
+
+            <div class="field">
+              <label for="email">Email address <span class="req" aria-hidden="true">*</span></label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required aria-describedby="email-error" />
+              <p class="field-error" id="email-error" role="alert"></p>
+            </div>
+
+            <fieldset class="field attendance" aria-required="true">
+              <legend>Will you be attending? <span class="req" aria-hidden="true">*</span></legend>
+              <div class="choice-row">
+                <label class="choice">
+                  <input type="radio" name="attending" value="yes" />
+                  <span>Joyfully accepts</span>
+                </label>
+                <label class="choice">
+                  <input type="radio" name="attending" value="no" />
+                  <span>Regretfully declines</span>
+                </label>
+              </div>
+              <p class="field-error" id="attending-error" role="alert"></p>
+            </fieldset>
+
+            <div class="field conditional" id="guests-field" hidden>
+              <label for="guests">Number of guests, including yourself <span class="req" aria-hidden="true">*</span></label>
+              <input id="guests" name="guests" type="number" min="1" max="20" step="1" value="1" inputmode="numeric" aria-describedby="guests-error" />
+              <p class="field-error" id="guests-error" role="alert"></p>
+            </div>
+
+            <fieldset class="field conditional guest-names" id="guest-names-field" hidden>
+              <legend>Names of additional guests <span class="req" aria-hidden="true">*</span></legend>
+              <div id="guest-names-list" class="guest-names-list"></div>
+            </fieldset>
+
+            <div class="field conditional" id="dietary-field" hidden>
+              <label for="dietary">Dietary notes <span class="optional">(optional)</span></label>
+              <textarea id="dietary" name="dietary" rows="2" placeholder="Allergies or preferences"></textarea>
+            </div>
+
+            <div class="field">
+              <label for="message">A note for Beth &amp; Greg <span class="optional">(optional)</span></label>
+              <textarea id="message" name="message" rows="3" placeholder="Your wishes, a song request, or anything else"></textarea>
+            </div>
+
+            <button class="solid-button" type="submit">Send RSVP</button>
+          </form>
+
+          <div id="rsvp-confirmation" class="confirmation" role="status" aria-live="polite" hidden>
+            <p class="script-kicker">With Love</p>
+            <h3 id="confirm-title">Thank you!</h3>
+            <p id="confirm-message"></p>
+            <button id="another-response" class="outline-link" type="button">Submit another response</button>
+          </div>
+
+          <p id="preview-note" class="preview-note">Preview mode: responses are saved in this browser until your Google Form link is added in <code>script.js</code>.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

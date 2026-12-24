@@ -1,0 +1,500 @@
+@font-face {
+  font-family: "Beautifully Delicious Script";
+  src: url("beautifully-delicious-script-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Beautifully Delicious Script";
+  src: url("beautifully-delicious-script-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Glacial Indifference";
+  src: url("glacial-indifference-regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Glacial Indifference";
+  src: url("glacial-indifference-italic.woff") format("woff");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Glacial Indifference";
+  src: url("glacial-indifference-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Arimo";
+  src: url("arimo-bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --black: #000000;
+  --white: #ffffff;
+  --white-70: rgba(255, 255, 255, 0.7);
+  --white-45: rgba(255, 255, 255, 0.45);
+  --white-22: rgba(255, 255, 255, 0.22);
+  --font-script: "Beautifully Delicious Script", "Brush Script MT", cursive;
+  --font-sans: "Glacial Indifference", "Arimo", Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background: var(--black);
+}
+
+body {
+  margin: 0;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 2px solid var(--white);
+  outline-offset: 4px;
+}
+
+/* Slides */
+.slide {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(3rem, 6vh, 5rem) clamp(1.5rem, 6vw, 4rem);
+  background: var(--black);
+  overflow: hidden;
+}
+
+.slide-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1100px;
+  text-align: center;
+}
+
+.slide-hero {
+  justify-content: flex-end;
+  padding-bottom: clamp(3rem, 8vh, 5.5rem);
+}
+
+.palm-art {
+  position: absolute;
+  top: 4vh;
+  left: 50%;
+  height: clamp(140px, 30vh, 290px);
+  width: auto;
+  transform: translateX(-50%);
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
+/* Typography matched to the Canva layout */
+.script-kicker {
+  font-family: var(--font-script);
+  font-size: clamp(1.8rem, 3.01vw, 3.2rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--white);
+}
+
+.save-date-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(0.55rem, 1.4vw, 1.3rem);
+  white-space: nowrap;
+}
+
+.save-date-line .stacked-label {
+  padding-left: 0;
+}
+
+.save-date-line .stacked-label:last-child {
+  margin-right: -0.3em;
+}
+
+.stacked-label {
+  font-family: var(--font-sans);
+  font-size: clamp(1.8rem, 3.42vw, 3.4rem);
+  font-weight: 700;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  padding-left: 0.3em;
+}
+
+.script-name {
+  font-family: var(--font-script);
+  font-size: clamp(4rem, 9.4vw, 9.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--white);
+  margin: 0.15em 0 0.25em;
+}
+
+.script-name span {
+  font-weight: 400;
+}
+
+.rule {
+  width: clamp(80px, 10.6vw, 150px);
+  height: 1px;
+  background: var(--white);
+  margin: clamp(1.2rem, 3vh, 2.2rem) auto;
+}
+
+.rule-short {
+  width: clamp(70px, 10vw, 130px);
+}
+
+.date-line {
+  font-size: clamp(0.8rem, 1.29vw, 1.15rem);
+  letter-spacing: 0.139em;
+  text-transform: uppercase;
+  line-height: 1.85;
+}
+
+/* Links & buttons */
+.outline-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: clamp(1rem, 3vh, 2rem);
+  padding: 0.8rem 2.2rem;
+  border: 1px solid var(--white);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.outline-link:hover {
+  background: var(--white);
+  color: var(--black);
+}
+
+/* A Special Note (from the Canva design) */
+.note-content {
+  max-width: 940px;
+}
+
+.note-heading {
+  font-family: var(--font-sans);
+  font-size: clamp(1.15rem, 2vw, 1.75rem);
+  font-weight: 400;
+  letter-spacing: 0.139em;
+  text-transform: uppercase;
+}
+
+.note-letter {
+  max-width: 900px;
+  margin: clamp(1rem, 3vh, 2.2rem) auto 0;
+  text-align: justify;
+  font-size: clamp(0.9rem, 1.55vw, 1.35rem);
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+}
+
+.note-letter p + p {
+  margin-top: clamp(1rem, 2.8vh, 1.8rem);
+}
+
+.note-letter em {
+  font-style: italic;
+}
+
+.note-letter strong {
+  font-weight: 700;
+}
+
+.note-signoff {
+  text-align: center;
+  margin-top: clamp(1.1rem, 3vh, 2rem) !important;
+  line-height: 1.7;
+}
+
+.solid-button {
+  width: 100%;
+  margin-top: 0.5rem;
+  padding: 0.95rem 2rem;
+  border: 1px solid var(--white);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-sans);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.solid-button:hover {
+  background: transparent;
+  color: var(--white);
+}
+
+/* RSVP */
+.slide-rsvp {
+  justify-content: flex-start;
+  padding-top: clamp(3.5rem, 8vh, 6rem);
+  padding-bottom: clamp(4rem, 8vh, 6rem);
+}
+
+.rsvp-content {
+  max-width: 620px;
+}
+
+.deadline-line {
+  font-size: clamp(0.8rem, 1.2vw, 1rem);
+  letter-spacing: 0.139em;
+  text-transform: uppercase;
+  color: var(--white-70);
+  margin-bottom: clamp(1.8rem, 4vh, 2.8rem);
+}
+
+#rsvp-form {
+  text-align: left;
+}
+
+.field {
+  margin-bottom: 1.25rem;
+}
+
+.field label,
+.field legend {
+  display: block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.req {
+  color: var(--white);
+}
+
+.optional {
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: none;
+  color: var(--white-70);
+}
+
+.field input[type="text"],
+.field input[type="email"],
+.field input[type="number"],
+.field textarea {
+  width: 100%;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--white-45);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--white);
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  transition: border-color 0.2s ease;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 66px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--white-45);
+}
+
+.field input:focus,
+.field textarea:focus {
+  outline: none;
+  border-color: var(--white);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--white);
+  border-width: 2px;
+}
+
+.attendance {
+  border: 0;
+  padding: 0;
+  margin-inline: 0;
+}
+
+.guest-names {
+  border: 0;
+  padding: 0;
+  margin-inline: 0;
+  min-inline-size: 0;
+}
+
+.guest-name-row {
+  margin-bottom: 1rem;
+}
+
+.guest-name-row:last-child {
+  margin-bottom: 0;
+}
+
+.choice-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.7rem;
+}
+
+.choice {
+  display: flex !important;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 0.95rem;
+  border: 1px solid var(--white-45);
+  border-radius: 2px;
+  font-size: 0.85rem !important;
+  font-weight: 400 !important;
+  letter-spacing: 0.02em !important;
+  text-transform: none !important;
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.choice:has(input:checked) {
+  border-color: var(--white);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.choice input {
+  accent-color: var(--white);
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  flex: none;
+}
+
+.field-error {
+  min-height: 0;
+  margin-top: 0.3rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.04em;
+  color: var(--white);
+}
+
+.confirmation {
+  padding: 1rem 0 0.5rem;
+}
+
+.confirmation h3 {
+  font-family: var(--font-script);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin: 0.4rem 0 0.8rem;
+}
+
+.confirmation p {
+  color: var(--white-70);
+  font-size: 0.95rem;
+  margin-bottom: 0.5rem;
+}
+
+.preview-note {
+  margin-top: 1.5rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--white-45);
+}
+
+.preview-note code {
+  color: var(--white-70);
+}
+
+.google-form-container iframe {
+  display: block;
+  width: 100%;
+  min-height: 720px;
+  border: 1px solid var(--white-22);
+  border-radius: 2px;
+  background: var(--white);
+}
+
+/* Responsive */
+@media (max-width: 700px) {
+  .palm-art {
+    height: clamp(95px, 20vh, 175px);
+    top: 3vh;
+  }
+
+  .choice-row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .outline-link,
+  .solid-button,
+  .choice,
+  .field input,
+  .field textarea {
+    transition: none;
+  }
+}
