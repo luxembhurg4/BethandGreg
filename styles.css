@@ -274,6 +274,17 @@ a {
   max-width: 940px;
 }
 
+/* Same floral line art as the cover, placed between the cover's "Formal Invitation to Follow" line and this heading */
+.note-flower {
+  display: block;
+  width: auto;
+  height: clamp(110px, 24vh, 210px);
+  margin: 0 auto clamp(1.25rem, 4vh, 2.5rem);
+  filter: brightness(0) invert(1);
+  opacity: 0.92;
+  pointer-events: none;
+}
+
 .note-heading {
   font-family: var(--font-sans);
   font-size: clamp(1.15rem, 2vw, 1.75rem);
@@ -555,6 +566,11 @@ a {
     font-size: clamp(0.95rem, 2.6vw, 1.2rem);
   }
 
+  .note-flower {
+    height: clamp(84px, 24vw, 130px);
+    margin-bottom: clamp(1rem, 3vh, 1.75rem);
+  }
+
   .choice-row {
     grid-template-columns: 1fr;
   }
@@ -603,6 +619,16 @@ a {
 
   .rule {
     margin: clamp(0.6rem, 2vh, 1.2rem) auto;
+  }
+
+  .slide-note {
+    padding-top: clamp(1.25rem, 4vh, 2.2rem);
+    padding-bottom: clamp(1.25rem, 4vh, 2.2rem);
+  }
+
+  .note-flower {
+    height: clamp(52px, 15vh, 84px);
+    margin-bottom: clamp(0.5rem, 2vh, 0.9rem);
   }
 }
 

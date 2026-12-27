@@ -1,6 +1,6 @@
 # Beth & Greg — Save Our Date / RSVP
 
-A single-page wedding RSVP site built in the visual format of https://beth-greg.my.canva.site/: stacked full-screen slides, black background, white script typography, wide-tracked uppercase labels, and the white line-art flower. The cover follows the link's design order: flower → SAVE our DATE → vertical line → Beth & Greg → May 14, 2027 → Bohol, Philippines → italic "Formal Invitation to Follow". Includes our edited "A Special Note" slide (the uploaded link's note text is not copied). Layout is responsive for laptop and mobile phone screens. No build step required — open `index.html` in a browser or upload the folder to any static host.
+A single-page wedding RSVP site built in the visual format of https://beth-greg.my.canva.site/: stacked full-screen slides, black background, white script typography, wide-tracked uppercase labels, and the white line-art flower. The cover follows the link's design order: flower → SAVE our DATE → vertical line → Beth & Greg → May 14, 2027 → Bohol, Philippines → italic "Formal Invitation to Follow". Includes our edited "A Special Note" slide (the uploaded link's note text is not copied), with the same floral line art, as on the link, between the formal invitation line and the "A Special Note" heading. Layout is responsive for laptop and mobile phone screens. No build step required — open `index.html` in a browser or upload the folder to any static host.
 
 ## Event details shown
 
@@ -41,6 +41,6 @@ The RSVP slide shows a working fallback form with the standard fields (name, ema
 - `styles.css` — Canva-matched black-and-white styling, local fonts, free-scrolling stacked layout, responsive rules for mobile portrait/landscape and laptop screens
 - `script.js` — config, Google Form embed, fallback form validation
 - `*.woff` — Beautifully Delicious Script, Glacial Indifference, and Arimo fonts (all in the root folder)
-- `palm-frame.svg` — white floral line art used at the top of the cover (from the Canva design)
+- `palm-frame.svg` — white floral line art from the Canva design, used at the top of the cover and at the top of the A Special Note slide (above the heading)
 
 All files are flat in the root directory with no subfolders and no external runtime dependencies; deploy the whole folder as-is.
