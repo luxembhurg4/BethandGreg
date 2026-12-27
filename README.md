@@ -1,13 +1,14 @@
 # Beth & Greg — Save Our Date / RSVP
 
-A single-page wedding RSVP site built in the visual format of https://beth-greg.my.canva.site/: stacked full-screen slides, black background, white script typography, wide-tracked uppercase labels, and the white palm/botanical line art. Includes the "A Special Note" letter from the Canva site with spelling corrections. No build step required — open `index.html` in a browser or upload the folder to any static host.
+A single-page wedding RSVP site built in the visual format of https://beth-greg.my.canva.site/: stacked full-screen slides, black background, white script typography, wide-tracked uppercase labels, and the white palm/botanical line art. Includes the "A Special Note" letter adapted from the Canva site. Layout is responsive for laptop and mobile phone screens. No build step required — open `index.html` in a browser or upload the folder to any static host.
 
 ## Event details shown
 
 - **Beth & Greg**, Save Our Date
 - **May 14, 2027**
 - **Location:** Bohol, Philippines
-- **RSVP:** on or before **February 01, 2027**
+- **RSVP slide:** on or before **February 01, 2027**
+- **A Special Note letter:** confirm attendance on or before **January 25, 2027**
 
 No hosts section, and no dress code, schedule, or registry sections added.
 
@@ -37,7 +38,7 @@ The RSVP slide shows a working fallback form with the standard fields (name, ema
 ## Files
 
 - `index.html` — three stacked slides (Save Our Date, A Special Note, RSVP) and form markup
-- `styles.css` — Canva-matched black-and-white styling, local fonts, free-scrolling stacked layout
+- `styles.css` — Canva-matched black-and-white styling, local fonts, free-scrolling stacked layout, responsive rules for mobile portrait/landscape and laptop screens
 - `script.js` — config, Google Form embed, fallback form validation
 - `*.woff` — Beautifully Delicious Script, Glacial Indifference, and Arimo fonts (all in the root folder)
 - `palm-frame.svg` — white palm/botanical line art from the Canva design
