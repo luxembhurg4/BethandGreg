@@ -7,7 +7,7 @@ A single-page wedding RSVP site built in the visual format of https://beth-greg.
 - **Beth & Greg**, Save Our Date
 - **May 14, 2027**
 - **Location:** Bohol, Philippines
-- **RSVP slide:** on or before **February 01, 2027**
+- **RSVP slide:** on or before **January 25, 2027**
 - **A Special Note letter:** confirm attendance on or before **January 25, 2027**
 
 No hosts section, and no dress code, schedule, or registry sections added.
