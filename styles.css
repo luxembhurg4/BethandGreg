@@ -133,7 +133,8 @@ a {
   align-items: center;
 }
 
-.hero-flower {
+.hero-flower,
+.note-flower {
   display: block;
   width: auto;
   height: clamp(96px, calc(22.5 * var(--u)), 260px);
@@ -141,6 +142,12 @@ a {
   opacity: 0.92;
   margin-bottom: calc(1.8 * var(--u));
   pointer-events: none;
+}
+
+/* The note slide is block-laid-out, so the shared flower is centered with auto margins */
+.note-flower {
+  margin-left: auto;
+  margin-right: auto;
 }
 
 /* Typography matched to the Canva layout */
@@ -269,20 +276,14 @@ a {
   color: var(--black);
 }
 
+/* The note slide uses the same flower sizing/margins as the cover flower */
+.slide-note {
+  --u: min(1vw, 1.1vh);
+}
+
 /* A Special Note (from the Canva design) */
 .note-content {
   max-width: 940px;
-}
-
-/* Same floral line art as the cover, placed between the cover's "Formal Invitation to Follow" line and this heading */
-.note-flower {
-  display: block;
-  width: auto;
-  height: clamp(110px, 24vh, 210px);
-  margin: 0 auto clamp(1.25rem, 4vh, 2.5rem);
-  filter: brightness(0) invert(1);
-  opacity: 0.92;
-  pointer-events: none;
 }
 
 .note-heading {
@@ -529,7 +530,8 @@ a {
     padding: clamp(1rem, 3vh, 2.25rem) clamp(1.25rem, 6vw, 2rem);
   }
 
-  .hero-flower {
+  .hero-flower,
+  .note-flower {
     height: clamp(132px, 38vw, 172px);
     margin-bottom: clamp(1.1rem, 3.2vh, 1.9rem);
   }
@@ -569,11 +571,6 @@ a {
     font-size: clamp(0.95rem, 2.6vw, 1.2rem);
   }
 
-  .note-flower {
-    height: clamp(84px, 24vw, 130px);
-    margin-bottom: clamp(1rem, 3vh, 1.75rem);
-  }
-
   .choice-row {
     grid-template-columns: 1fr;
   }
@@ -598,7 +595,8 @@ a {
     padding-bottom: clamp(0.5rem, 2vh, 1rem);
   }
 
-  .hero-flower {
+  .hero-flower,
+  .note-flower {
     height: clamp(48px, 18vh, 100px);
     margin-bottom: clamp(0.35rem, 1.8vh, 0.8rem);
   }
@@ -637,13 +635,8 @@ a {
   }
 
   .slide-note {
-    padding-top: clamp(1.25rem, 4vh, 2.2rem);
-    padding-bottom: clamp(1.25rem, 4vh, 2.2rem);
-  }
-
-  .note-flower {
-    height: clamp(52px, 15vh, 84px);
-    margin-bottom: clamp(0.5rem, 2vh, 0.9rem);
+    padding-top: clamp(0.5rem, 2vh, 1rem);
+    padding-bottom: clamp(0.5rem, 2vh, 1rem);
   }
 }
 

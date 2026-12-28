@@ -1,6 +1,6 @@
 # Beth & Greg — Save Our Date / RSVP
 
-A single-page wedding RSVP site built in the visual format of https://beth-greg.my.canva.site/: stacked full-screen slides, black background, white script typography, wide-tracked uppercase labels, and the white line-art flower. The cover follows the link's design order: flower → SAVE our DATE → vertical line → Beth & Greg → May 14, 2027 → Bohol, Philippines → italic "Formal Invitation to Follow". Includes our edited "A Special Note" slide (the uploaded link's note text is not copied), with the same floral line art, as on the link, between the formal invitation line and the "A Special Note" heading. The cover scale fills exactly one screen on phones (portrait and landscape) and laptops with no scrolling. The rest of the layout is responsive for laptop and mobile phone screens. No build step required — open `index.html` in a browser or upload the folder to any static host.
+A single-page wedding RSVP site built in the visual format of https://beth-greg.my.canva.site/: stacked full-screen slides, black background, white script typography, wide-tracked uppercase labels, and the white line-art flower. The cover follows the link's design order: flower → SAVE our DATE → vertical line → Beth & Greg → May 14, 2027 → Bohol, Philippines → italic "Formal Invitation to Follow". Includes our edited "A Special Note" slide (the uploaded link's note text is not copied), with the same floral line art, as on the link, between the formal invitation line and the "A Special Note" heading, sized and spaced the same as the cover flower. The cover scale fills exactly one screen on phones (portrait and landscape) and laptops with no scrolling. The rest of the layout is responsive for laptop and mobile phone screens. No build step required — open `index.html` in a browser or upload the folder to any static host.
 
 ## Event details shown
 
@@ -60,6 +60,6 @@ While `rsvpEndpoint` is empty, the RSVP slide shows the same working form in pre
 - `script.js` — config, form validation, submission to the Google Sheet endpoint
 - `apps-script.gs` — Google Apps Script to paste into the Google Sheet's Apps Script editor (writes one row per person)
 - `*.woff` — Beautifully Delicious Script, Glacial Indifference, and Arimo fonts (all in the root folder)
-- `palm-frame.svg` — white floral line art from the Canva design, used at the top of the cover and at the top of the A Special Note slide (above the heading)
+- `palm-frame.svg` — white floral line art from the Canva design, used at the top of the cover and at the top of the A Special Note slide (same size and spacing in both places)
 
 All files are flat in the root directory with no subfolders and no external runtime dependencies; deploy the whole folder as-is.
