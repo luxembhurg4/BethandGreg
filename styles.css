@@ -51,7 +51,6 @@
   --white: #ffffff;
   --white-70: rgba(255, 255, 255, 0.7);
   --white-45: rgba(255, 255, 255, 0.45);
-  --white-22: rgba(255, 255, 255, 0.22);
   --font-script: "Beautifully Delicious Script", "Brush Script MT", cursive;
   --font-sans: "Glacial Indifference", "Arimo", Arial, sans-serif;
 }
@@ -338,9 +337,14 @@ a {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-.solid-button:hover {
+.solid-button:not(:disabled):hover {
   background: transparent;
   color: var(--white);
+}
+
+.solid-button:disabled {
+  opacity: 0.55;
+  cursor: default;
 }
 
 /* RSVP */
@@ -517,15 +521,6 @@ a {
 
 .preview-note code {
   color: var(--white-70);
-}
-
-.google-form-container iframe {
-  display: block;
-  width: 100%;
-  min-height: 720px;
-  border: 1px solid var(--white-22);
-  border-radius: 2px;
-  background: var(--white);
 }
 
 /* Responsive: phones (portrait and landscape) */

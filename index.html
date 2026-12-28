@@ -46,18 +46,13 @@
       </div>
     </section>
 
-    <!-- Page 3 (bottommost): RSVP / Google Form embed -->
+    <!-- Page 3 (bottommost): RSVP form -->
     <section id="rsvp" class="slide slide-rsvp" aria-labelledby="rsvp-title">
       <div class="slide-content rsvp-content">
         <p class="script-kicker">Kindly Reply</p>
         <h2 id="rsvp-title" class="section-label">RSVP</h2>
         <div class="rule rule-short" aria-hidden="true"></div>
         <p class="deadline-line">On or before January 25, 2027</p>
-
-        <div id="google-form-container" class="google-form-container" hidden>
-          <iframe id="google-form-frame" title="Beth & Greg Wedding RSVP Form" loading="lazy"></iframe>
-          <a id="google-form-link" class="outline-link" href="#" target="_blank" rel="noopener">Open the form in a new tab &rarr;</a>
-        </div>
 
         <div id="rsvp-form-wrap">
           <form id="rsvp-form" novalidate>
@@ -110,6 +105,7 @@
             </div>
 
             <button class="solid-button" type="submit">Send RSVP</button>
+            <p class="field-error" id="submit-error" role="alert"></p>
           </form>
 
           <div id="rsvp-confirmation" class="confirmation" role="status" aria-live="polite" hidden>
@@ -119,7 +115,7 @@
             <button id="another-response" class="outline-link" type="button">Submit another response</button>
           </div>
 
-          <p id="preview-note" class="preview-note">Preview mode: responses are saved in this browser until your Google Form link is added in <code>script.js</code>.</p>
+          <p id="preview-note" class="preview-note">Preview mode: responses are saved only in this browser until the RSVP sheet endpoint is added in <code>script.js</code>.</p>
         </div>
       </div>
     </section>

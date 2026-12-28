@@ -12,34 +12,53 @@ A single-page wedding RSVP site built in the visual format of https://beth-greg.
 
 No hosts section, and no dress code, schedule, or registry sections added.
 
-## Connect your Google Form and Google Sheet
+## Connect the RSVP form to your Google Sheet
 
-1. In Google Forms, create your RSVP form (name, email, attendance, guest count, dietary notes, message).
-2. In the Form, go to **Responses → Link to Sheets** and select/create your Google Sheet. Responses will be recorded there automatically.
-3. In the Form, click **Send → Embed** (`< >`) and copy the form URL (the `https://docs.google.com/forms/d/e/.../viewform` part).
-4. Open `script.js` and fill in:
+The site's own RSVP form posts to a small Google Apps Script Web app that writes the rows into your Google Sheet. No Google Form is needed.
+
+1. Open your Google Sheet (create a blank one if needed) and go to **Extensions → Apps Script**.
+2. Delete the default code, paste everything from `apps-script.gs` in this folder, and save.
+3. Click **Deploy → New deployment**. Under "Select type" choose **Web app**, then set:
+   - **Execute as:** Me
+   - **Who has access:** Anyone
+4. Click **Deploy**, approve the access prompt, and copy the **Web app URL** (it ends in `/exec`).
+5. Paste that URL into `CONFIG.rsvpEndpoint` in `script.js`:
 
 ```js
 const CONFIG = {
-  googleFormUrl: "YOUR GOOGLE FORM URL",
-  googleSheetUrl: "YOUR GOOGLE SHEET URL",
+  rsvpEndpoint: "https://script.google.com/macros/s/.../exec",
   storageKey: "beth-greg-rsvp-responses",
 };
 ```
 
-5. Reload the page. Your Google Form will appear in the bottommost **RSVP** slide, and the temporary built-in form will be hidden.
+6. Open the `/exec` URL in a browser — it should say `RSVP endpoint is live.`
+7. Reload the site, submit a test RSVP, and check the **Responses** tab in the sheet (created automatically on the first submission).
 
-`googleSheetUrl` is kept in the config for your reference only and is never displayed on the page.
+### What the sheet looks like
 
-## Before the Google Form is connected
+One row per person, with these columns:
 
-The RSVP slide shows a working fallback form with the standard fields (name, email, attendance, guest count, dietary notes, message). The guest count includes the submitter; when it is set above 1, a required name field appears for each additional guest. Submissions are saved in the visitor's browser (`localStorage`) and show an on-screen confirmation; a small preview note says so. Once `googleFormUrl` is set, both the fallback form and the note disappear automatically.
+`Timestamp | Name | Email | Attending | Party Size | Guest Type | Dietary Notes | Message`
+
+- An attending RSVP writes the submitter's row (`Guest Type` = `Primary`) and then one new row for **each additional guest** (`Guest Type` = `Additional guest`) — additional guests are never combined into one cell. All rows of the same RSVP share the timestamp, email, party size, dietary notes and message.
+- A decline writes one `Primary` row with `Attending` = `No` and `Party Size` = `0`.
+- Data goes to a tab named `Responses`; change `SHEET_NAME` at the top of `apps-script.gs` to use another tab name (re-deploy after editing).
+
+Notes:
+
+- The endpoint URL is visible in the public page source, and anyone with it can add a row (that is how a public form works). If spam ever becomes a problem, create a new deployment and update `script.js`.
+- The browser cannot read the response from Apps Script, so the page cannot tell whether the sheet received a row. Offline/failed requests show an error and keep the form filled in, but a misconfigured deployment looks like success — that is why step 7 (test RSVP + check the sheet) matters.
+
+## Preview mode (before the endpoint is added)
+
+While `rsvpEndpoint` is empty, the RSVP slide shows the same working form in preview mode: submissions are saved only in the visitor's browser (`localStorage`) and a small note says so. Once `rsvpEndpoint` is set, submissions go to the Google Sheet and the note disappears.
 
 ## Files
 
 - `index.html` — three stacked slides (Save Our Date, A Special Note, RSVP) and form markup
 - `styles.css` — Canva-matched black-and-white styling, local fonts, free-scrolling stacked layout, responsive rules for mobile portrait/landscape and laptop screens
-- `script.js` — config, Google Form embed, fallback form validation
+- `script.js` — config, form validation, submission to the Google Sheet endpoint
+- `apps-script.gs` — Google Apps Script to paste into the Google Sheet's Apps Script editor (writes one row per person)
 - `*.woff` — Beautifully Delicious Script, Glacial Indifference, and Arimo fonts (all in the root folder)
 - `palm-frame.svg` — white floral line art from the Canva design, used at the top of the cover and at the top of the A Special Note slide (above the heading)
 

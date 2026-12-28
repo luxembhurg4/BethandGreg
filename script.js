@@ -1,49 +1,26 @@
 /*
  * Beth & Greg — Wedding RSVP
  *
- * Paste your Google Form link below when you have it. The form will be embedded
- * in the bottommost RSVP section automatically, and the temporary built-in form
- * will be hidden.
+ * Paste your Google Apps Script Web app URL (ending in /exec) into
+ * CONFIG.rsvpEndpoint below — see apps-script.gs and README.md. Every RSVP is
+ * then written to the Google Sheet, one row per person.
  *
- * Your Google Sheet link is stored here for reference (it is not displayed on
- * the page). Link the Form to the Sheet in Google Forms: Responses > Link to Sheets.
+ * Until then the form runs in preview mode and saves only in this browser.
  */
 const CONFIG = {
-  googleFormUrl: "",
-  googleSheetUrl: "",
+  rsvpEndpoint: "https://script.google.com/macros/s/AKfycbyZwWrCAi6kTQCy5KMkds9ZBXSgicjEJ6GUi7JYNnpqNdOeWtm0oyDuAkmfW4bEO-RLhw/exec",
   storageKey: "beth-greg-rsvp-responses",
 };
-
-function toEmbedUrl(url) {
-  try {
-    const parsed = new URL(url);
-    parsed.searchParams.set("embedded", "true");
-    return parsed.toString();
-  } catch {
-    return url;
-  }
-}
-
-function initGoogleForm() {
-  const url = CONFIG.googleFormUrl.trim();
-  if (!url) return false;
-
-  const container = document.getElementById("google-form-container");
-  const frame = document.getElementById("google-form-frame");
-  const link = document.getElementById("google-form-link");
-
-  frame.src = toEmbedUrl(url);
-  link.href = url;
-  container.hidden = false;
-  document.getElementById("rsvp-form-wrap").hidden = true;
-  return true;
-}
 
 function initRsvpForm() {
   const MAX_GUESTS = 20;
   const form = document.getElementById("rsvp-form");
-  const wrap = document.getElementById("rsvp-form-wrap");
   const confirmation = document.getElementById("rsvp-confirmation");
+  const submitButton = form.querySelector('button[type="submit"]');
+  const submitError = document.getElementById("submit-error");
+  const previewNote = document.getElementById("preview-note");
+  const hasEndpoint = () => CONFIG.rsvpEndpoint.trim() !== "";
+  let submitting = false;
   const guestsField = document.getElementById("guests-field");
   const guestNamesField = document.getElementById("guest-names-field");
   const guestNamesList = document.getElementById("guest-names-list");
@@ -208,8 +185,26 @@ function initRsvpForm() {
     }
   }
 
-  form.addEventListener("submit", (event) => {
+  async function sendToSheet(entry) {
+    if (!hasEndpoint()) return true;
+    try {
+      // shortcut: no-cors makes the response opaque, so a server-side failure looks like success; README's test RSVP catches a bad deployment.
+      await fetch(CONFIG.rsvpEndpoint.trim(), {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(entry),
+      });
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  form.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (submitting) return;
+    submitError.textContent = "";
     if (!validate()) return;
 
     const attending = form.querySelector('input[name="attending"]:checked').value === "yes";
@@ -226,7 +221,20 @@ function initRsvpForm() {
       submittedAt: new Date().toISOString(),
     };
 
-    saveResponse(entry);
+    submitting = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Sending...";
+    const sent = await sendToSheet(entry);
+    submitting = false;
+    submitButton.disabled = false;
+    submitButton.textContent = "Send RSVP";
+
+    if (!sent) {
+      submitError.textContent = "Your RSVP couldn't be sent. Please check your connection and try again.";
+      return;
+    }
+
+    if (!hasEndpoint()) saveResponse(entry);
 
     document.getElementById("confirm-title").textContent = attending ? "We can't wait to see you!" : "Thank you for letting us know";
     document.getElementById("confirm-message").textContent = attending
@@ -234,7 +242,7 @@ function initRsvpForm() {
       : `Thank you, ${entry.fullName}. We'll miss you, and we appreciate you replying.`;
 
     form.hidden = true;
-    document.getElementById("preview-note").hidden = true;
+    previewNote.hidden = true;
     confirmation.hidden = false;
   });
 
@@ -250,15 +258,12 @@ function initRsvpForm() {
     syncAttendanceFields();
     confirmation.hidden = true;
     form.hidden = false;
-    document.getElementById("preview-note").hidden = false;
+    previewNote.hidden = hasEndpoint();
     nameInput.focus();
   });
 
+  previewNote.hidden = hasEndpoint();
   syncAttendanceFields();
 }
 
-if (initGoogleForm()) {
-  // Google Form is embedded; nothing else to initialize.
-} else {
-  initRsvpForm();
-}
+initRsvpForm();
